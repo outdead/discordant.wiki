@@ -147,9 +147,6 @@ import (
         "github.com/bwmarrin/discordgo"
 )
 
-// discordMaxMessageLenValidate max discord message length for internal validation.
-const discordMaxMessageLenValidate = 1990
-
 const (
         stateStart  = "start"
         stateQuotes = "quotes"
@@ -355,7 +352,7 @@ func (c *context) QueryAttachmentBodyFirst() (string, error) <span class="cov0" 
 // 3. Embed - beautiful.
 func (c *context) Send(msg string, params ...string) error <span class="cov0" title="0">{
         // Send normal message.
-        if len([]rune(msg)) &lt;= discordMaxMessageLenValidate </span><span class="cov0" title="0">{
+        if len([]rune(msg)) &lt;= DiscordMaxMessageLenValidate </span><span class="cov0" title="0">{
                 if _, err := c.discordant.session.ChannelMessageSend(c.request.ChannelID, msg); err != nil </span><span class="cov0" title="0">{
                         return fmt.Errorf("discordant send: %w", err)
                 }</span>
@@ -451,6 +448,15 @@ import (
         "github.com/outdead/discordant/internal/session"
 )
 
+// Validation.
+const (
+        // DiscordMaxMessageLen max discord message length.
+        DiscordMaxMessageLen = 2000
+
+        // DiscordMaxMessageLenValidate max discord message length for internal validation.
+        DiscordMaxMessageLenValidate = 1990
+)
+
 // Channel types.
 const (
         ChannelAdmin   = "admin"
@@ -466,13 +472,16 @@ const (
 // Response massage layouts.
 const (
         ResponseMessageFail       = "```fail```"
+        ResponseMessageSuccess    = "```success```"
         ResponseMessageFormatJSON = "```json\n%s\n```"
 )
 
-var ErrInvalidResponseMessageType = errors.New("invalid response message type")
-
-// DiscordMaxMessageLen max discord message length.
-const DiscordMaxMessageLen = 2000
+// Colors.
+const (
+        ColorGreen  = 0x0008000
+        ColorYellow = 0xffaa00
+        ColorRed    = 0xff0000
+)
 
 var (
         // ErrEmptyToken is returned when discord bot token is empty with enabled hook.
@@ -496,6 +505,9 @@ var (
 
         // ErrNoAttachment is returned when attempting to access attachments on a message that has none.
         ErrNoAttachment = errors.New("no attachment")
+
+        // ErrInvalidResponseMessageType is returned when trying to send unknown message type.
+        ErrInvalidResponseMessageType = errors.New("invalid response message type")
 )
 
 // HandlerFunc defines a function to serve HTTP requests.
